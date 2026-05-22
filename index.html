@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impulsifier - Test Case Replay Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3/dist/chart.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Test Case Replay Dashboard</h1>
+            <p>Real-time Visualization & Performance Analysis</p>
+        </header>
+
+        <div class="control-panel">
+            <div class="input-section">
+                <label for="csvFile">Upload Test Log CSV:</label>
+                <input type="file" id="csvFile" accept=".csv" />
+                <button id="loadBtn">Load CSV</button>
+            </div>
+
+            <div class="playback-section">
+                <button id="playBtn" class="btn-primary">Play</button>
+                <button id="pauseBtn" class="btn-secondary">Pause</button>
+                <button id="resetBtn" class="btn-secondary">Reset</button>
+                
+                <div class="speed-control">
+                    <label for="speedSlider">Playback Speed:</label>
+                    <input type="range" id="speedSlider" min="0.5" max="3" step="0.5" value="1">
+                    <span id="speedValue">1x</span>
+                </div>
+
+                <div class="progress-control">
+                    <label for="progressSlider">Timeline:</label>
+                    <input type="range" id="progressSlider" min="0" max="100" value="0">
+                    <span id="timeInfo">0s / 0s</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-panel">
+            <div class="stat-card">
+                <div class="stat-label">Current Speed</div>
+                <div class="stat-value" id="speedStat">0 km/h</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Steering Angle</div>
+                <div class="stat-value" id="steeringStat">0°</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Throttle</div>
+                <div class="stat-value" id="throttleStat">0%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Brake</div>
+                <div class="stat-value" id="brakeStat">0%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Distance</div>
+                <div class="stat-value" id="distanceStat">0 m</div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-container">
+                <h3>Speed vs Time</h3>
+                <canvas id="speedTimeChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Speed vs Distance</h3>
+                <canvas id="speedDistanceChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Steering Angle vs Time</h3>
+                <canvas id="steeringTimeChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Acceleration vs Time</h3>
+                <canvas id="accelerationTimeChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Throttle & Brake vs Time</h3>
+                <canvas id="throttleBrakeChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Distance vs Time</h3>
+                <canvas id="distanceTimeChart"></canvas>
+            </div>
+        </div>
+
+        <footer class="footer">
+            &copy; 2026 Vehicle Test Dashboard | Real-time Test Case Visualization
+        </footer>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
